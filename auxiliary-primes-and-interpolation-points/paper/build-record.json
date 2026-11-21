@@ -1,0 +1,16 @@
+{
+  "title": "Auxiliary primes and interpolation points in the Alpöge–Claude argument for Dirichlet GRH",
+  "author": "twinheterodox",
+  "date": "2026-11-21",
+  "source": "paper/auxiliary-primes-and-interpolation-points.tex",
+  "output": "output/pdf/auxiliary-primes-and-interpolation-points.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 9,
+  "result": "Two pdfLaTeX passes from a clean source copy resolved all cross-references. The final log has no LaTeX or box warnings. All nine pages were rendered and inspected.",
+  "pdf_validation": "qpdf verified the PDF structure. Additional checks covered title and author, page bounds, text extraction, internal destinations and the previously verified external URLs.",
+  "external_link_targets_checked": 23,
+  "internal_links_checked": 38,
+  "distinct_internal_destinations": 21,
+  "checks": ["python3 checks/check_examples.py", "python3 checks/independent-checks.py"],
+  "review": "review/reading.txt"
+}

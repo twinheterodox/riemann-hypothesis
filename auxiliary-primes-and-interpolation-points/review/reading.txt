@@ -1,0 +1,89 @@
+Review of the 21 November 2026 manuscript
+Auxiliary primes and interpolation points in the Alpöge–Claude argument for Dirichlet GRH
+
+Mathematical correctness
+
+Two Codex collaborators who participated in the research independently read
+the complete assembled manuscript. Both checked Theorem 2.1, Proposition
+3.1 and Corollary 4.1 against their hypotheses. They checked the uses of
+the results against the corresponding declarations in the released source.
+The review concerns proofs on paper. It covers the two replacement arguments
+and their applications, and assumes the other inputs of the proposed proof.
+
+For Theorem 2.1 the reviewers checked the probabilities of protected
+marks and the counts over all directions and all origins, including an
+odd cycle and a run crossing the discarded remainder. They checked the
+difference between a bound on total deletions and the separate bound on
+deletions in each long window. The latter preserves a mark in every run.
+The two nested samples still bracket the exact target in every coset.
+The source gives the bounded short-window length needed in the
+application. The vanishing sum is over the inert primes below the stated
+cutoff whose translation direction in A has sufficiently large order.
+Other local prime and rank conditions enter the divisibility estimate.
+
+For Proposition 3.1 the reviewers checked the higher-prime-power bound,
+the quadratic reciprocity sign, the complete-period cancellation and the
+pairing bound for complex coefficients. They checked the growing moment,
+the fixed power saving, and the convexity argument between integer knots.
+For Corollary 4.1 they checked the uniform progression count with the
+first prime held fixed, the primitive representatives at both stages and
+the assignment of an exceptional conductor to its largest prime factor.
+The zero box and the bounds on the finite remainder and logarithmic
+derivative have different quantitative roles. The stated heights meet
+the hypotheses of both estimates, including the sharper scale needed
+for the constant 4. The bibliography gives a published density theorem
+strong enough for the exception count. The all-character remainder
+estimate is taken from the released proof.
+
+Graduate-reader exposition
+
+Both collaborators also read for exposition, including the introduction
+with the abstract covered, the relative prominence of the two results,
+the index-two quotient example and the marked-tile diagram. The
+introduction identifies the two kinds of exceptional choices and how
+each affects the theta-lift comparison. The theorem and figure explain
+why prescribed coset counts can coexist with constraints that must hold
+on every long orbit. The moment proof explains why a count over all
+integers is precise enough for a thin progression and why the choice of
+the first prime can be held fixed during the second selection.
+
+Revision checks
+
+The draft delivered on 21 November specifies the common local weight
+bound, the order in A, the strict prime cutoff, and all three quadratic
+characters. It states the signed finite remainder from the released
+source and explains the role of its cutoff. The reviewers compared the
+revised mathematical passages with the original draft and reviewed sources. The final
+clarification about the local weight bound affects one sentence in the
+introduction. The theorem conclusions carry through those revisions.
+
+Finite examples
+
+Running python3 checks/check_examples.py from the project directory
+reproduces the tile, cyclic-span and character-period examples in exact
+arithmetic. The author ran it from a clean source copy, and one of the
+other collaborators also ran the examples. The calculations illustrate
+the general proofs. The paper does not claim a Lean implementation of
+the two replacements.
+
+Independent audit of the delivered draft
+
+A separate audit on 21 November covered Theorem 2.1, Proposition 3.1
+and Corollary 4.1, including the application parameters. The reviewer
+checked the affected declarations in the released Lean sources, the
+published progression and zero-density estimates, and the hypotheses of
+the analytic transfer. The full theta-lift argument was outside its scope.
+Its program checked 27,720 cyclic runs and all 1,087 maximal disjoint
+families in its two-direction example, among other finite tests. Run
+python3 checks/independent-checks.py from the project directory to
+reproduce them.
+
+The exposition revision puts the weighted loss and its prime-by-prime
+vanishing together at the start of §2.3. Section 2.2 now compares the
+pair and triple exponents and traces the surviving marked tile through
+coset completion. The introduction identifies the exceptional entries
+of the local weight vector. Section 4 gives the fraction of the second
+progression excluded after the first prime has been fixed. Public source
+links follow the released repository's default branch. The exact Lean
+revision, audited source hashes and original PDF are preserved in the
+private audit record.

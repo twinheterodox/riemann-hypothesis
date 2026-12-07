@@ -13,3 +13,7 @@ A single set of interpolation points realizes the prescribed coset proportions e
 This paper compares character sums at a common scale, removes a logarithmic loss from the lattice estimate, and uses an oscillation theorem to deduce a zero-free conclusion from bounds on selected intervals. It assumes the arithmetic inputs that produce those intervals.
 
 [Read the 10-page paper](three-simplifications-dirichlet-grh/output/pdf/three-simplifications-dirichlet-grh.pdf) · [Hexagon 2611.00828v1](https://hexagonmath.org/2611.00828v1) · [LaTeX source](three-simplifications-dirichlet-grh/paper/three-simplifications-dirichlet-grh.tex) · [Build instructions and finite checks](three-simplifications-dirichlet-grh/README.txt) · [Review scope](three-simplifications-dirichlet-grh/review/reading.txt)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.

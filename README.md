@@ -9,3 +9,7 @@ How can an upper bound for a prime sum, available only on selected intervals, ru
 - [LaTeX source](paper/three-simplifications-dirichlet-grh.tex)
 - [Build instructions and exact checks](README.txt)
 - [Mathematical and exposition review](review/reading.txt)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.

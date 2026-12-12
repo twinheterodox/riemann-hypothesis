@@ -1,0 +1,23 @@
+{
+  "challenge_module": "ThreeSimplificationsChallenge",
+  "solution_module": "ThreeSimplificationsSolution",
+  "theorem_names": [
+    "ThreeSimplifications.shortfall",
+    "ThreeSimplifications.integrated_rank",
+    "ThreeSimplifications.sharp",
+    "ThreeSimplifications.common_scale",
+    "ThreeSimplifications.share_error",
+    "ThreeSimplifications.retained",
+    "ThreeSimplifications.discarded",
+    "ThreeSimplifications.upper_window",
+    "ThreeSimplifications.zero_free",
+    "ThreeSimplifications.intervals",
+    "ThreeSimplifications.from_hosts"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,27 @@
+name = "three-simplifications-dirichlet-grh"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ThreeSimplifications"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+linter.style.header = false
+weak.linter.style.longLine = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "ThreeSimplifications"
+
+[[lean_lib]]
+name = "ThreeSimplificationsSolution"
+
+[[lean_lib]]
+name = "ThreeSimplificationsChallenge"

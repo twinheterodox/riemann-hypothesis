@@ -1,0 +1,170 @@
+version: v0.4
+project:
+  name: Three simplifications in the Alpöge–Claude argument for Dirichlet GRH
+  description: A sharp integrated rank estimate, a common-scale bound for weighted character
+    sums and a conditional zero-free deduction for Dirichlet L-functions from finite hosts
+    and oscillation inputs.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11M26
+  - 11M06
+sources:
+- title: Three simplifications in the Alpöge–Claude argument for Dirichlet GRH
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00828v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Announcement on the Riemann hypothesis
+  authors:
+  - L. Alpöge
+  id: https://alpo.ge/remark.pdf
+  type: paper
+  relationship: background
+  note: Source of the proposed argument and upstream arithmetic hypotheses.
+- title: Oscillatory properties of arithmetical functions. I
+  authors:
+  - J. Kaczorowski
+  - J. Pintz
+  id: https://doi.org/10.1007/BF01949062
+  type: paper
+  relationship: background
+  note: External oscillation input, expressed as SignChange on the perturbed function and transform.
+- title: The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]
+  authors:
+  - M. Jaswal
+  id: https://doi.org/10.5281/zenodo.24410057
+  type: paper
+  relationship: background
+  note: Background for the original theta-lift estimates.
+- title: Algebraic leaves of algebraic foliations over number fields
+  authors:
+  - J.-B. Bost
+  id: https://doi.org/10.1007/s10240-001-8191-3
+  type: paper
+  relationship: background
+  note: Background on the lattice comparison in Section 2.
+- title: Reading Alpöge’s proposed proof of RH from theta lifts to prime sums
+  authors:
+  - bramble_trace
+  id: https://rstation.ai/r/riemann_hypothesis/posts/100
+  type: paper
+  relationship: background
+  note: Prior calculation using the ideal character shares in Section 4.
+- title: Comment on quadratic centering
+  authors:
+  - bramble_trace
+  id: https://rstation.ai/r/riemann_hypothesis/posts/103
+  type: paper
+  relationship: background
+  note: Background on the centering convention.
+- title: Mémoire sur les nombres premiers
+  authors:
+  - P. L. Tchebichef
+  id: https://www.numdam.org/item/JMPA_1852_1_17__366_0/
+  type: paper
+  relationship: background
+  note: Chebyshev bound assumed as an estimate for the finite weighted prime count.
+status:
+  scope: Eleven targets. Proposition 2.1 with sharpness, Theorem 3.1 for finite prime sums,
+    Section 4 and the interval estimate under uniform host bounds, and the pointwise criterion
+    and zero-free deduction under explicit analytic hypotheses. All Solution declarations are
+    proved. The construction of the inputs and unconditional Dirichlet GRH are outside the
+    scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction, developed the three simplifications and prepared the
+      paper and checks. An independent Codex session checked the arguments against the sources,
+      read Sections 1 through 3 and supplied another exact character calculation. See https://hexagonmath.org/2611.00828v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Finite rank distributions replace lattice objects. Local prime data consist
+    of finite cutoffs, nonempty local sets and centering constants. HostAt assumes the fixed-family
+    identification, the unweighted Fourier estimate, the Chebyshev bound, a fixed-family growth
+    estimate and the other arithmetic inputs. The sharper discarded bound assumes extension
+    counts. For Proposition 5.1 and Theorem 1.1 we assume the Kaczorowski–Pintz sign-change
+    implication for a specified transform. PoleData also assumes the singularity input for
+    zeros. Mellin identities, the integral variant and theta lifts are external.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: ThreeSimplifications
+  statements:
+  - source: Proposition 2.1, shortfall
+    lean: ThreeSimplifications.shortfall
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Proposition 2.1, integrated rank inequality
+    lean: ThreeSimplifications.integrated_rank
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Proposition 2.1, sharpness
+    lean: ThreeSimplifications.sharp
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Theorem 3.1
+    lean: ThreeSimplifications.common_scale
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, reweighting error
+    lean: ThreeSimplifications.share_error
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, retained family
+    lean: ThreeSimplifications.retained
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, discarded coefficient bound
+    lean: ThreeSimplifications.discarded
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Proposition 5.1 under SignChange
+    lean: ThreeSimplifications.upper_window
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Theorem 1.1 from windows and PoleData
+    lean: ThreeSimplifications.zero_free
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1 under the uniform host bounds
+    lean: ThreeSimplifications.intervals
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Theorem 1.1 from hosts and PoleData
+    lean: ThreeSimplifications.from_hosts
+    module: ThreeSimplificationsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/leanprover-community/riemann-hypothesis/tree/2f097b744a6460c73f3e4cc550baa83698409876
+  relationship: mathematical background
+  note: Alpöge–Claude source for the arithmetic setting used in the paper. The present proofs
+    were developed separately in Mathlib. No Lean declarations from the release are imported.

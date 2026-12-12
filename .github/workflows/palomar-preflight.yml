@@ -1,0 +1,22 @@
+name: Palomar preflight for three simplifications dirichlet grh
+
+on:
+  push:
+    branches: [palomar-preflight-chain-d1bb901]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/riemann-hypothesis
+      commit: d1bb901ca6a6ebc2de19d37a22272611d741cbc7
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chaind1bb901
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"three-simplifications-dirichlet-grh/lean","comparator_config_path":"three-simplifications-dirichlet-grh/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}

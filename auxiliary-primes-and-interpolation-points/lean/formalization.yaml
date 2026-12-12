@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Auxiliary primes and interpolation points in the Alpöge–Claude argument for Dirichlet
+    GRH
+  description: A finite sampling criterion for exact interpolation counts, the integer moment
+    bound for complex coefficients at odd prime moduli, and a conditional two-stage choice
+    of auxiliary primes.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11M26
+  - 11L40
+  - 11N13
+sources:
+- title: Auxiliary primes and interpolation points in the Alpöge–Claude argument for Dirichlet
+    GRH
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00839v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Announcement on the Riemann hypothesis
+  authors:
+  - L. Alpöge
+  id: https://alpo.ge/remark.pdf
+  type: paper
+  relationship: background
+  note: Source of the auxiliary-prime and interpolation requirements.
+- title: Graph theory and probability
+  authors:
+  - P. Erdős
+  id: https://doi.org/10.4153/CJM-1959-003-9
+  type: paper
+  relationship: background
+  note: Background for sample-and-delete.
+- title: The distribution of values of L(1, χd)
+  authors:
+  - A. Granville
+  - K. Soundararajan
+  id: https://doi.org/10.1007/s00039-003-0438-3
+  type: paper
+  relationship: background
+  note: Background on high moments of quadratic characters.
+- title: The density of zeros of Dirichlet’s L-functions
+  authors:
+  - D. R. Heath-Brown
+  id: https://doi.org/10.4153/CJM-1979-024-0
+  type: paper
+  relationship: background
+  note: External zero-density estimate for the exclusions in Section 4.
+- title: The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]
+  authors:
+  - M. Jaswal
+  id: https://doi.org/10.5281/zenodo.24410057
+  type: paper
+  relationship: background
+  note: Exposition of the original arithmetic hypotheses.
+- title: The distribution of Euler–Kronecker constants of quadratic fields
+  authors:
+  - Y. Lamzouri
+  id: https://doi.org/10.1016/j.jmaa.2015.06.065
+  type: paper
+  relationship: background
+  note: Background on truncation and the analytic remainder.
+- title: Topics in multiplicative number theory
+  authors:
+  - H. L. Montgomery
+  id: https://doi.org/10.1007/BFb0060851
+  type: paper
+  relationship: background
+  note: Background on the density method.
+- title: Outline of Alpöge’s proof of the generalised Riemann hypothesis
+  authors:
+  - S. Slijepčević
+  id: https://hexagonmath.org/2611.00812v1
+  type: paper
+  relationship: background
+  note: Reference for the spacing and progression constraints.
+- title: An explicit bound for the least prime ideal in the Chebotarev density theorem
+  authors:
+  - J. Thorner
+  - A. Zaman
+  id: https://doi.org/10.2140/ant.2017.11.1135
+  type: paper
+  relationship: background
+  note: External lower bound on the number of primes in a prescribed progression.
+- title: Three simplifications in the Alpöge–Claude argument for Dirichlet GRH
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00828v1
+  type: paper
+  relationship: background
+  note: Companion paper explaining the role of the unequal quotas.
+status:
+  scope: Seven finite statements from Sections 2 to 4. The exact moment inequality is proved
+    for arbitrary complex coefficients. The interpolation criterion requires quantitative sampling
+    hypotheses. The uniform bound requires coefficient and scale inequalities. Selecting the
+    primes requires candidate counts and bounds for excluded sets. The transfer theorem assumes
+    the tail estimate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed both selection arguments and prepared the paper and examples under
+      human direction. Two Codex collaborators read the assembled draft. A separate audit checked
+      the application and contributed another finite checker. See https://hexagonmath.org/2611.00839v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Theorem 2.1 is treated as a finite criterion on arbitrary window and run families
+    with a local mark predicate. The reserve probability and joint inclusion bounds are hypotheses.
+    The polynomial in Proposition 3.1 is treated after reciprocity, with the stated numerical
+    hypotheses on the coefficients and test grid. The asymptotics at the paper’s parameters,
+    the contribution of prime powers, progression counts, density bounds, analytic tails, primitive-character
+    identifications and logarithmic derivative estimates are external. The proof of the two-prime
+    choice is conditional on its explicit finite budgets. This project makes no unconditional
+    claim about GRH.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: AuxiliaryPrimes
+  statements:
+  - source: Theorem 2.1, repair and exact completion
+    lean: AuxiliaryPrimes.interpolation
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Theorem 2.1, finite sampling criterion
+    lean: AuxiliaryPrimes.sampling
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Proposition 3.1, integer moment inequality
+    lean: AuxiliaryPrimes.quadratic_moment
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Proposition 3.1, interpolation over the test grid
+    lean: AuxiliaryPrimes.all_heights
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Proposition 3.1, finite exceptional bound after reciprocity
+    lean: AuxiliaryPrimes.uniform_bound
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Corollary 4.1, two-stage prime selection with explicit budgets
+    lean: AuxiliaryPrimes.two_primes
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Corollary 4.1, signed remainder identity and transfer
+    lean: AuxiliaryPrimes.transfer
+    module: AuxiliaryPrimesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/leanprover-community/riemann-hypothesis/tree/27ebae60c925d30d2283ff80d2e53ffb104ec753
+  relationship: mathematical background
+  note: The release provides the setting and external analytic inputs for the application.
+    These proofs are independent of its Lean code.

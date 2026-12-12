@@ -1,0 +1,19 @@
+{
+  "challenge_module": "AuxiliaryPrimesChallenge",
+  "solution_module": "AuxiliaryPrimesSolution",
+  "theorem_names": [
+    "AuxiliaryPrimes.interpolation",
+    "AuxiliaryPrimes.sampling",
+    "AuxiliaryPrimes.quadratic_moment",
+    "AuxiliaryPrimes.all_heights",
+    "AuxiliaryPrimes.uniform_bound",
+    "AuxiliaryPrimes.two_primes",
+    "AuxiliaryPrimes.transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

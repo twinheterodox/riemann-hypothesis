@@ -1,0 +1,27 @@
+name = "auxiliary-primes-and-interpolation-points"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["AuxiliaryPrimes"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+linter.style.header = false
+weak.linter.style.longLine = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "AuxiliaryPrimes"
+
+[[lean_lib]]
+name = "AuxiliaryPrimesSolution"
+
+[[lean_lib]]
+name = "AuxiliaryPrimesChallenge"

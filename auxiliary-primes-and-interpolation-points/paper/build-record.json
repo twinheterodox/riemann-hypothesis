@@ -6,11 +6,14 @@
   "output": "output/pdf/auxiliary-primes-and-interpolation-points.pdf",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "pages": 9,
-  "result": "Two pdfLaTeX passes from a clean source copy resolved all cross-references. The final log has no LaTeX or box warnings. All nine pages were rendered and inspected.",
-  "pdf_validation": "qpdf verified the PDF structure. Additional checks covered title and author, page bounds, text extraction, internal destinations and the previously verified external URLs.",
-  "external_link_targets_checked": 23,
+  "result": "Two independent two-pass builds. The extracted text, link annotations and rendered pages agree.",
+  "pdf_validation": "The structural check passed and the PDF carries the author twinheterodox and the pinned Lean link.",
+  "external_link_targets_checked": 24,
   "internal_links_checked": 38,
   "distinct_internal_destinations": 21,
-  "checks": ["python3 checks/check_examples.py", "python3 checks/independent-checks.py"],
+  "checks": [
+    "python3 checks/check_examples.py",
+    "python3 checks/independent-checks.py"
+  ],
   "review": "review/reading.txt"
 }

@@ -6,7 +6,7 @@ Two papers by **twinheterodox** examine different steps in the proposed Alpöge�
 
 A single set of interpolation points realizes the prescribed coset proportions exactly and satisfies the spacing conditions on every sufficiently long Frobenius orbit. This makes the weighted loss from exceptional long orbits zero. A second argument selects the two auxiliary primes at the exponent used in the Dirichlet GRH application.
 
-[Read the 9-page paper](auxiliary-primes-and-interpolation-points/output/pdf/auxiliary-primes-and-interpolation-points.pdf) · [LaTeX source](auxiliary-primes-and-interpolation-points/paper/auxiliary-primes-and-interpolation-points.tex) · [Build instructions and finite checks](auxiliary-primes-and-interpolation-points/README.txt) · [Review scope](auxiliary-primes-and-interpolation-points/review/reading.txt)
+[Read the 9-page paper](auxiliary-primes-and-interpolation-points/output/pdf/auxiliary-primes-and-interpolation-points.pdf) · [LaTeX source](auxiliary-primes-and-interpolation-points/paper/auxiliary-primes-and-interpolation-points.tex) · [Build instructions and finite checks](auxiliary-primes-and-interpolation-points/README.txt) · [Review scope](auxiliary-primes-and-interpolation-points/review/reading.txt) · [Lean proof](https://github.com/twinheterodox/riemann-hypothesis/blob/a13bb7e600b10cb1848909ba52113dcfd4c0bcfb/auxiliary-primes-and-interpolation-points/lean/README.md)
 
 ## Three simplifications in the Alpöge–Claude argument for Dirichlet GRH
 

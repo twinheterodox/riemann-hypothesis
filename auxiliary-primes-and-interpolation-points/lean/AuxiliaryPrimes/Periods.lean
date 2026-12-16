@@ -22,7 +22,7 @@ theorem zero_average (F : ZMod M → ℂ) (a : ZMod M) (ha : IsUnit a)
   exact (mul_eq_zero.mp (show (F u.val - 1) * (∑ t, F t) = 0 by rw [sub_mul,he,one_mul,sub_self])).resolve_left (sub_ne_zero.mpr h)
 
 theorem range_period (F : ZMod M → ℂ) (hz : ∑ t, F t = 0) :
-    ∑ t ∈ range M, F ((t : ZMod M)+1) = 0 := by
+    ∑ t ∈ range M, F ((t : ZMod M) + 1) = 0 := by
   have h := Equiv.sum_comp (Equiv.addRight (1 : ZMod M)) F
   rw [← hz,← h]
   refine sum_bij' (fun t _ ↦ (t : ZMod M)) (fun z _ ↦ z.val)
@@ -31,8 +31,8 @@ theorem range_period (F : ZMod M → ℂ) (hz : ∑ t, F t = 0) :
     (fun z _ ↦ ZMod.natCast_zmod_val _) (fun _ _ ↦ rfl)
 
 theorem incomplete (F : ZMod M → ℂ) (hz : ∑ t, F t = 0)
-    (hb : ∀ t : ℕ, ‖F ((t : ZMod M)+1)‖ ≤ 1) (U : ℕ) :
-    ‖∑ t ∈ range U, F ((t : ZMod M)+1)‖ ≤ M := by
+    (hb : ∀ t : ℕ, ‖F ((t : ZMod M) + 1)‖ ≤ 1) (U : ℕ) :
+    ‖∑ t ∈ range U, F ((t : ZMod M) + 1)‖ ≤ M := by
   induction U using Nat.strong_induction_on with
   | ind U ih =>
     by_cases hu : U < M

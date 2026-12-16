@@ -43,8 +43,9 @@ theorem one_sign (i : α) (s : ℝ) (hs : s ^ 2 = 1) :
     exact isUnit_iff_ne_zero.mpr hne
   · simp [symbol,legendreSym,h,hz]
 
-theorem all_signs [Fintype α] (σ : α → ℝ) (hs : ∀ i, σ i ^ 2 = 1) :
+theorem all_signs [Finite α] (σ : α → ℝ) (hs : ∀ i, σ i ^ 2 = 1) :
     ∃ a : ℕ, ∀ i, a.Coprime (D.p i) ∧ symbol D i a = σ i := by
+  let := Fintype.ofFinite α
   choose t ht hu using fun i ↦ one_sign D i (σ i) (hs i)
   obtain ⟨a,ha⟩ := Nat.chineseRemainderOfFinset t D.p univ (fun i _ ↦ (D.prime i).ne_zero)
     (fun i _ j _ hij ↦ (Nat.coprime_primes (D.prime i) (D.prime j)).mpr (D.inj.ne hij))

@@ -2,9 +2,9 @@ version: v0.4
 project:
   name: Auxiliary primes and interpolation points in the Alpöge–Claude argument for Dirichlet
     GRH
-  description: A finite sampling criterion for exact interpolation counts, the integer moment
-    bound for complex coefficients at odd prime moduli, and a conditional two-stage choice
-    of auxiliary primes.
+  description: Exact coset quotas and spacing along every long orbit, a uniform exceptional-set
+    estimate for twisted prime sums and the selection of two auxiliary primes with simultaneous
+    character bounds.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -101,11 +101,9 @@ sources:
   relationship: background
   note: Companion paper explaining the role of the unequal quotas.
 status:
-  scope: Seven finite statements from Sections 2 to 4. The exact moment inequality is proved
-    for arbitrary complex coefficients. The interpolation criterion requires quantitative sampling
-    hypotheses. The uniform bound requires coefficient and scale inequalities. Selecting the
-    primes requires candidate counts and bounds for excluded sets. The transfer theorem assumes
-    the tail estimate.
+  scope: Theorem 2.1, Proposition 3.1 and Corollary 4.1 of Hexagon 2611.00839v1. Twelve targets
+    include the supporting finite criteria and a uniform selection theorem for reduced progressions.
+    The statements of the three manuscript results require no extra analytic or sampling assumptions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -118,29 +116,32 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Developed both selection arguments and prepared the paper and examples under
-      human direction. Two Codex collaborators read the assembled draft. A separate audit checked
-      the application and contributed another finite checker. See https://hexagonmath.org/2611.00839v1#provenance
+    tool_setup: Developed both selection arguments and prepared the paper and examples under human
+      direction. Two Codex collaborators read the assembled draft. A separate audit checked the
+      application and contributed another finite checker. See https://hexagonmath.org/2611.00839v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Codex wrote and checked the Lean proofs, the comparison statements and the coverage
+      review using Lean, Mathlib, the pinned analytic dependency and Comparator.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers
     the subsequent Lean formalization.
 fidelity:
-  divergences: Theorem 2.1 is treated as a finite criterion on arbitrary window and run families
-    with a local mark predicate. The reserve probability and joint inclusion bounds are hypotheses.
-    The polynomial in Proposition 3.1 is treated after reciprocity, with the stated numerical
-    hypotheses on the coefficients and test grid. The asymptotics at the paper’s parameters,
-    the contribution of prime powers, progression counts, density bounds, analytic tails, primitive-character
-    identifications and logarithmic derivative estimates are external. The proof of the two-prime
-    choice is conditional on its explicit finite budgets. This project makes no unconditional
-    claim about GRH.
+  divergences: The interpolation proof uses independent site labels and an exponential moment
+    for protected tiles. The moment bound also allows negative logarithmic exponents. The progression
+    proof derives a sufficient lower bound from formal results on primes in progressions and uses
+    a larger zero-free height at each stage. The statement uses Jacobi symbols at prime denominators
+    and includes existence and uniqueness of the primitive twists. The finite budget and transfer
+    targets have hypotheses that are explicit in those statements. The unconditional application
+    selects primes from the surviving fraction and applies the upstream analytic transfer. The
+    broader Dirichlet GRH argument and the construction of theta lifts are outside this paper.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: Automated self-review compared all three results with the manuscript and checked the
+    correspondence of the finite lemmas. The two other readers and the separate mathematical audit
+    described in the manuscript concern the paper. No independent human review of the Lean translation
+    is claimed.
 alignment:
   namespace: AuxiliaryPrimes
   statements:
@@ -172,9 +173,34 @@ alignment:
     lean: AuxiliaryPrimes.transfer
     module: AuxiliaryPrimesSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - source: Proposition 3.1, uniform exceptional set for every height and all bounded complex
+      coefficients
+    lean: AuxiliaryPrimes.mangoldt_bound
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Theorem 2.1, simultaneous long-orbit spacing and exact counts at the asymptotic parameters
+    lean: AuxiliaryPrimes.interpolation_points
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Section 4, uniform control of the surviving proportion after a bounded family of tests
+    lean: AuxiliaryPrimes.progression_screen
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Section 4, progression counts, zero-free boxes and uniform finite sums at either stage
+    lean: AuxiliaryPrimes.sifted_progressions
+    module: AuxiliaryPrimesSolution
+    status: proved
+  - source: Corollary 4.1, two primes with the prescribed congruences, character estimates and
+      zero-free regions
+    lean: AuxiliaryPrimes.auxiliary_pair
+    module: AuxiliaryPrimesSolution
+    status: proved
+acknowledgements: The proof uses Lean, Mathlib and the Lean 4.36 port of the Alpöge proof maintained
+  in the leanprover-community repository.
 related_formalizations:
-- id: https://github.com/leanprover-community/riemann-hypothesis/tree/27ebae60c925d30d2283ff80d2e53ffb104ec753
-  relationship: mathematical background
-  note: The release provides the setting and external analytic inputs for the application.
-    These proofs are independent of its Lean code.
+- id: https://github.com/leanprover-community/riemann-hypothesis/tree/ce79d94f61a328de78dd5cbdb32ad541d5468e78
+  relationship: pinned proof dependency
+  note: The Lean 4.36 verification mirror supplies results on primes in arithmetic progressions,
+    zero density, primitive characters, truncation and logarithmic derivatives. The project proves
+    its own exceptional-set estimates and prime selection. The external source is referenced by
+    Git revision and retains its own status as described in the mirror README.

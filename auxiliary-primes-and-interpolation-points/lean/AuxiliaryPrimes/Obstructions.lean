@@ -7,14 +7,16 @@ noncomputable section
 namespace AuxiliaryPrimes
 open Finset
 variable {α ι : Type*} [DecidableEq α]
-open scoped Classical
 
+open Classical in
 def candidates (S : Finset (Finset α)) (K : ℕ) :=
   S.biUnion fun W ↦ W.powersetCard (K + 1)
 
+open Classical in
 def inside (C : Finset (Finset α)) (P : Finset α) :=
   C.filter fun U ↦ U ⊆ P
 
+open Classical in
 theorem eligible (S : Finset (Finset α)) (K : ℕ) (P : Finset α) :
     obstructions S P K = inside (candidates S K) P := by
   ext U
@@ -22,11 +24,13 @@ theorem eligible (S : Finset (Finset α)) (K : ℕ) (P : Finset α) :
     subset_inter_iff]
   grind
 
+open Classical in
 theorem size_candidate {S : Finset (Finset α)} {K : ℕ} {U : Finset α}
     (hu : U ∈ candidates S K) : U.card = K + 1 := by
   obtain ⟨W,_,h⟩ := mem_biUnion.mp hu
   exact (mem_powersetCard.mp h).2
 
+open Classical in
 /-- Unions of triples of disjoint obstructions meeting one run. Counting
 each union once suffices, even if it has several witnesses. -/
 def triples (S : Finset (Finset α)) (K : ℕ) (run : ι → Finset (Finset α)) :=
@@ -34,6 +38,7 @@ def triples (S : Finset (Finset α)) (K : ℕ) (run : ι → Finset (Finset α))
     (F : Set (Finset α)).PairwiseDisjoint id ∧
       ∃ i, ∀ U ∈ F, ¬Disjoint U ((run i).biUnion id)).image fun F ↦ F.biUnion id
 
+open Classical in
 theorem size_triple {S : Finset (Finset α)} {K : ℕ} {run : ι → Finset (Finset α)}
     {U : Finset α} (hu : U ∈ triples S K run) : U.card = 3 * (K + 1) := by
   classical
@@ -45,6 +50,7 @@ theorem size_triple {S : Finset (Finset α)} {K : ℕ} {run : ι → Finset (Fin
     _ = ∑ _V ∈ F, (K + 1) := sum_congr rfl fun V hv ↦ size_candidate (hs hv)
     _ = _ := by rw [sum_const,hn];rfl
 
+open Classical in
 theorem no_triple {S : Finset (Finset α)} {K : ℕ} {run : ι → Finset (Finset α)}
     {P : Finset α} (hn : (inside (triples S K run) P).card = 0)
     (F : Finset (Finset α)) (hf : F ⊆ obstructions S P K)
@@ -68,6 +74,7 @@ theorem no_triple {S : Finset (Finset α)} {K : ℕ} {run : ι → Finset (Finse
   exact (card_pos.mpr (show (inside (triples S K run) P).Nonempty from
     ⟨_,mem_filter.mpr ⟨hm,hs⟩⟩)).ne' hn
 
+open Classical in
 theorem no_large {B : Finset (Finset α)} {N : ℕ} {P : Finset α}
     (hn : (inside (candidates B N) P).card = 0) (W : Finset α) (hw : W ∈ B) :
     (P ∩ W).card ≤ N := by

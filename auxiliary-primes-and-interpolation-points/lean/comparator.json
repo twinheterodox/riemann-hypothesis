@@ -8,7 +8,12 @@
     "AuxiliaryPrimes.all_heights",
     "AuxiliaryPrimes.uniform_bound",
     "AuxiliaryPrimes.two_primes",
-    "AuxiliaryPrimes.transfer"
+    "AuxiliaryPrimes.transfer",
+    "AuxiliaryPrimes.mangoldt_bound",
+    "AuxiliaryPrimes.interpolation_points",
+    "AuxiliaryPrimes.progression_screen",
+    "AuxiliaryPrimes.sifted_progressions",
+    "AuxiliaryPrimes.auxiliary_pair"
   ],
   "definition_names": [],
   "permitted_axioms": [

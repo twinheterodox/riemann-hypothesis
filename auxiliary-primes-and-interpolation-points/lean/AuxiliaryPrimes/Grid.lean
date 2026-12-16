@@ -15,8 +15,8 @@ def grid (Y X : ℝ) : Finset ℝ :=
 need to be tested. This is a subset of the paper's grid. -/
 theorem all_heights (w : α → ℂ) (t : ℕ) (Y X s : ℝ) (hy : 0 ≤ Y)
     (hs : 0 ≤ s) (hs' : s ≤ 1)
-    (h : ∀ x ∈ grid D Y X, ‖smooth D w t x‖ ≤ x^s/4) :
-    ∀ z ∈ Set.Icc Y X, ‖smooth D w t z‖ ≤ z^s/4 := by
+    (h : ∀ x ∈ grid D Y X, ‖smooth D w t x‖ ≤ x ^ s / 4) :
+    ∀ z ∈ Set.Icc Y X, ‖smooth D w t z‖ ≤ z ^ s / 4 := by
   intro z hz
   let G := grid D Y X
   let L := G.filter fun x ↦ x ≤ z

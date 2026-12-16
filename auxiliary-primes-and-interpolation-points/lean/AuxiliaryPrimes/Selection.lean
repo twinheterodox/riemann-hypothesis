@@ -43,24 +43,24 @@ theorem two_primes (D : Moduli α) (M z U V k l : ℕ) (Z : ℝ) (hz : 0 ≤ Z)
 /-- Signed remainder identity on any cutoff containing the support of
 the positive part. The coefficient a n absorbs Λ(n)χ(n). -/
 theorem transfer (P : Finset ℕ) (a : ℕ → ℂ) (y r : ℝ) (L : ℂ)
-    (h : ‖∑ n ∈ P, a n * ((min 1 (y/n) : ℝ) : ℂ)‖ ≤ r/2)
-    (ht : ‖(y:ℂ) * (-L - ∑ n ∈ P, a n / n)‖ ≤ r/2) :
-    let G := (∑ n ∈ P, a n * ((max (y/n-1) 0 : ℝ) : ℂ)) + (y:ℂ)*L
-    G = -(∑ n ∈ P, a n * ((min 1 (y/n) : ℝ) : ℂ)) -
-      (y:ℂ)*(-L - ∑ n ∈ P, a n / n) ∧ ‖G‖ ≤ r := by
+    (h : ‖∑ n ∈ P, a n * ((min 1 (y / n) : ℝ) : ℂ)‖ ≤ r / 2)
+    (ht : ‖(y : ℂ) * (-L - ∑ n ∈ P, a n / n)‖ ≤ r / 2) :
+    let G := (∑ n ∈ P, a n * ((max (y / n - 1) 0 : ℝ) : ℂ)) + (y : ℂ) * L
+    G = -(∑ n ∈ P, a n * ((min 1 (y / n) : ℝ) : ℂ)) -
+      (y : ℂ) * (-L - ∑ n ∈ P, a n / n) ∧ ‖G‖ ≤ r := by
   intro G
   have hx (n : ℕ) : max (y/n-1) 0 = y/n - min 1 (y/n) := by
     rcases le_total 1 (y/n) with h|h
     · rw [min_eq_left h,max_eq_left (by linarith)]
     · rw [min_eq_right h,max_eq_right (by linarith),sub_self]
   have he : (∑ n ∈ P, a n * ((max (y/n-1) 0 : ℝ) : ℂ)) =
-      (y:ℂ)*(∑ n ∈ P, a n / n) - ∑ n ∈ P, a n * ((min 1 (y/n) : ℝ) : ℂ) := by
+      (y : ℂ)*(∑ n ∈ P, a n / n) - ∑ n ∈ P, a n * ((min 1 (y/n) : ℝ) : ℂ) := by
     rw [mul_sum,← sum_sub_distrib]
     refine sum_congr rfl fun n _ ↦ ?_
     rw [hx,Complex.ofReal_sub,Complex.ofReal_div,Complex.ofReal_natCast]
     ring
   have hg : G = -(∑ n ∈ P, a n * ((min 1 (y/n) : ℝ) : ℂ)) -
-      (y:ℂ)*(-L - ∑ n ∈ P, a n / n) := by unfold G;rw [he];ring
+      (y : ℂ)*(-L - ∑ n ∈ P, a n / n) := by unfold G;rw [he];ring
   refine ⟨hg,?_⟩
   rw [hg]
   apply (norm_sub_le _ _).trans

@@ -10,11 +10,13 @@ variable {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype β]
 
 def fibre (f : α → β) (T : Finset α) (b : β) := T.filter fun a ↦ f a = b
 
+omit [DecidableEq α] in
 theorem fill (f : α → β) (L P : Finset α) (n : β → ℕ) (hsub : L ⊆ P)
     (hlo : ∀ b, (fibre f L b).card ≤ n b)
     (hhi : ∀ b, n b ≤ (fibre f P b).card) :
     ∃ T : Finset α, L ⊆ T ∧ T ⊆ P ∧ (∀ b, (fibre f T b).card = n b) ∧
       T.card = ∑ b, n b := by
+  classical
   have h (b : β) := exists_subsuperset_card_eq (filter_subset_filter _ hsub) (hlo b) (hhi b)
   choose V hv hv' hsize using h
   let T := univ.biUnion V
@@ -47,8 +49,8 @@ theorem total_quota (e : β) (a : ℕ) :
     unfold quota; split <;> omega
   simp_rw [h]
   rw [sum_add_distrib,sum_const,card_univ,sum_eq_single e,ite_eq_left rfl]
-  change Fintype.card β * (3 * a) + a = _
-  rw [Nat.add_mul, Nat.one_mul,Nat.mul_comm 3 (Fintype.card β),Nat.mul_assoc]
+  · change Fintype.card β * (3 * a) + a = _
+    rw [Nat.add_mul, Nat.one_mul,Nat.mul_comm 3 (Fintype.card β),Nat.mul_assoc]
   · exact fun b _ h ↦ ite_eq_right h
   · exact fun h ↦ (h (mem_univ e)).elim
 

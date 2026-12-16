@@ -8,9 +8,10 @@ namespace AuxiliaryPrimes
 open Finset
 variable {α : Type*} [Fintype α] (D : Moduli α)
 
-theorem off_diagonal {n : ℕ} (f : Fin n → α) (hf : ¬Balanced f)
+omit [Fintype α] in
+theorem off_diagonal [Finite α] {n : ℕ} (f : Fin n → α) (hf : ¬Balanced f)
     (Z : ℝ) (hp : ∀ i, (D.p i : ℝ) ≤ Z) (U : ℕ) :
-    ‖∑ t ∈ range U, ∏ j, (symbol D (f j) (t+1) : ℂ)‖ ≤ Z ^ n := by
+    ‖∑ t ∈ range U, ∏ j, (symbol D (f j) (t + 1) : ℂ)‖ ≤ Z ^ n := by
   unfold Balanced at hf
   push Not at hf
   obtain ⟨σ,hσ,hn⟩ := hf
@@ -51,9 +52,9 @@ theorem off_diagonal {n : ℕ} (f : Fin n → α) (hf : ¬Balanced f)
 
 theorem quadratic_moment (U k : ℕ) (Z : ℝ) (hz : 0 ≤ Z)
     (hp : ∀ i, (D.p i : ℝ) ≤ Z) (b : α → ℂ) :
-    ∑ t ∈ range U, ‖∑ i, b i * (symbol D i (t+1) : ℂ)‖ ^ (2*k) ≤
-      U * (Nat.doubleFactorial (2*k-1) : ℝ) * (∑ i, ‖b i‖ ^ 2) ^ k +
-      Z ^ (2*k) * (∑ i, ‖b i‖) ^ (2*k) := by
+    ∑ t ∈ range U, ‖∑ i, b i * (symbol D i (t + 1) : ℂ)‖ ^ (2 * k) ≤
+      U * (Nat.doubleFactorial (2 * k - 1) : ℝ) * (∑ i, ‖b i‖ ^ 2) ^ k +
+      Z ^ (2 * k) * (∑ i, ‖b i‖) ^ (2 * k) := by
   simpa only [card_range] using moment (range U) (fun i t ↦ symbol D i (t+1)) k b
     (Z ^ (2*k)) (by positivity) (fun i t ↦ symbol_abs D i (t+1))
     (fun f hf ↦ off_diagonal D f hf Z hp U)

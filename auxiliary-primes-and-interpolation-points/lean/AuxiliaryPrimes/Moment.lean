@@ -10,9 +10,9 @@ open Finset ComplexConjugate
 variable {α ι : Type*} [Fintype α]
 
 theorem expansion (T : Finset ι) (χ : α → ι → ℝ) (k : ℕ) (b : α → ℂ) :
-    ∃ c : Fin (2*k) → α → ℂ, (∀ i a, ‖c i a‖ = ‖b a‖) ∧
-      ((∑ t ∈ T, ‖∑ a, b a * (χ a t : ℂ)‖ ^ (2*k) : ℝ) : ℂ) =
-        ∑ f : Fin (2*k) → α, (∏ i, c i (f i)) *
+    ∃ c : Fin (2 * k) → α → ℂ, (∀ i a, ‖c i a‖ = ‖b a‖) ∧
+      ((∑ t ∈ T, ‖∑ a, b a * (χ a t : ℂ)‖ ^ (2 * k) : ℝ) : ℂ) =
+        ∑ f : Fin (2 * k) → α, (∏ i, c i (f i)) *
           ∑ t ∈ T, ∏ i, (χ (f i) t : ℂ) := by
   rw [two_mul]
   let c : Fin (k+k) → α → ℂ :=
@@ -35,11 +35,11 @@ theorem expansion (T : Finset ι) (χ : α → ι → ℝ) (k : ℕ) (b : α →
 
 theorem moment (T : Finset ι) (χ : α → ι → ℝ) (k : ℕ) (b : α → ℂ) (R : ℝ)
     (hr : 0 ≤ R) (hχ : ∀ a t, |χ a t| ≤ 1)
-    (hoff : ∀ f : Fin (2*k) → α, ¬Balanced f →
+    (hoff : ∀ f : Fin (2 * k) → α, ¬Balanced f →
       ‖∑ t ∈ T, ∏ i, (χ (f i) t : ℂ)‖ ≤ R) :
-    ∑ t ∈ T, ‖∑ a, b a * (χ a t : ℂ)‖ ^ (2*k) ≤
-      T.card * (Nat.doubleFactorial (2*k-1) : ℝ) * (∑ a, ‖b a‖ ^ 2) ^ k +
-      R * (∑ a, ‖b a‖) ^ (2*k) := by
+    ∑ t ∈ T, ‖∑ a, b a * (χ a t : ℂ)‖ ^ (2 * k) ≤
+      T.card * (Nat.doubleFactorial (2 * k - 1) : ℝ) * (∑ a, ‖b a‖ ^ 2) ^ k +
+      R * (∑ a, ‖b a‖) ^ (2 * k) := by
   classical
   let w := fun a ↦ ‖b a‖
   obtain ⟨c,hc,he⟩ := expansion T χ k b

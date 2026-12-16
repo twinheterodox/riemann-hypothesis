@@ -1,0 +1,22 @@
+name: Palomar preflight for auxiliary primes and interpolation points
+
+on:
+  push:
+    branches: [palomar-preflight-chain-c21cf61]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/riemann-hypothesis
+      commit: c21cf616468fcaf8f35ce1af4773900d781a4842
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chainc21cf61
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"auxiliary-primes-and-interpolation-points/lean","comparator_config_path":"auxiliary-primes-and-interpolation-points/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}

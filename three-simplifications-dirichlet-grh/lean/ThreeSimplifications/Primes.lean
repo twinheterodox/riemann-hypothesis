@@ -9,7 +9,6 @@ public import Mathlib.Tactic.FieldSimp
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
 variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ] [DecidableEq Γ]
 
 /-- Local prime-power sets and the linear centering constants.
@@ -30,6 +29,7 @@ def psi (x : ℝ) := ∑ n ∈ D.P, if (n : ℝ) ≤ x then Λ n else 0
 def A (χ : AddChar Γ ℂ) (n : ℕ) : ℂ :=
   (∑ k ∈ D.localSet n, χ k) / (D.localSet n).card
 
+open Classical in
 def G (χ : AddChar Γ ℂ) (y : ℝ) : ℂ :=
   (∑ n ∈ D.P, A D χ n * ((Λ n * max (y / n - 1) 0 : ℝ) : ℂ)) +
   (y : ℂ) * D.center χ - if χ = 0 then ((y * Real.log y : ℝ) : ℂ) else 0
@@ -51,7 +51,7 @@ theorem local_kernel (n : ℕ) (g : Γ) :
   rw [sum_comm]
   simp only [AddChar.sum_apply_eq_ite,neg_add_eq_zero]
   unfold K
-  by_cases h : g ∈ D.localSet n <;> simp [h,eq_comm]
+  by_cases h : g ∈ D.localSet n <;> simp [h]
 
 theorem K_nonneg (n : ℕ) (g : Γ) : 0 ≤ K D n g := by
   unfold K; split <;> positivity
@@ -61,6 +61,7 @@ theorem total_K {n : ℕ} (hn : n ∈ D.P) : ∑ g, K D n g = Fintype.card Γ :=
   simp only [K,← sum_filter,filter_mem_eq_inter,univ_inter,sum_const,nsmul_eq_mul]
   field_simp
 
+omit [Fintype Γ] [DecidableEq Γ] in
 theorem psi_nonneg (x : ℝ) : 0 ≤ psi D x := by
   apply sum_nonneg
   intro n _

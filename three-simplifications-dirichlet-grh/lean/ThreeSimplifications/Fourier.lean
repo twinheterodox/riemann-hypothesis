@@ -6,21 +6,24 @@ public import ThreeSimplifications.Translate
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
 variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ] [DecidableEq Γ]
 variable (D : PrimeData Γ) (H : AddSubgroup Γ) (ι : Γ) {S T : Finset Γ}
 variable (v : Γ → ℝ) (x : ℝ)
 
+open Classical in
 /-- Fourier transform of the distribution of the actual shares of the tops. -/
 def share (T : Finset Γ) (v : Γ → ℝ) (χ : AddChar Γ ℂ) :=
   (∑ t ∈ T, χ t * (v t : ℂ)) / ((∑ t ∈ T, v t : ℝ) : ℂ)
 
+open Classical in
 def average (D : PrimeData Γ) (H : AddSubgroup Γ) (ι : Γ) (T : Finset Γ) (v : Γ → ℝ) (x : ℝ) :=
   (∑ χ : AddChar Γ ℂ, if fixed H χ then χ ι * share T v χ * G D χ x else 0).re
 
-theorem weight_char (hi : ι+ι = 0) {s : Γ} (hs : s ∈ H)
+open Classical in
+omit [DecidableEq Γ] in
+theorem weight_char (hi : ι + ι = 0) {s : Γ} (hs : s ∈ H)
     (hv : 0 < ∑ t ∈ T, v t) (χ : AddChar Γ ℂ) :
-    (∑ t ∈ T, ∑ u : H, χ (-(ι+u.val+s-t)) * ((v t:ℂ)*G D χ x)) =
+    (∑ t ∈ T, ∑ u : H, χ (-(ι + u.val + s - t)) * ((v t:ℂ) * G D χ x)) =
       (Fintype.card H : ℂ) * ((∑ t ∈ T, v t : ℝ) : ℂ) *
         (if fixed H χ then χ ι * share T v χ * G D χ x else 0) := by
   simp only [← sum_mul,translate_char H ι hi hs]
@@ -35,9 +38,10 @@ theorem weight_char (hi : ι+ι = 0) {s : Γ} (hs : s ∈ H)
     exact sum_congr rfl fun _ _ ↦ by ring
   simp [h]
 
-theorem thick_identity (hi : ι+ι = 0) (hs : ∀ s ∈ S, s ∈ H)
+open Classical in
+theorem thick_identity (hi : ι + ι = 0) (hs : ∀ s ∈ S, s ∈ H)
     (hv : ∀ t ∈ T, 0 < v t) (ht : T.Nonempty) :
-    (∑ t ∈ T, ∑ u : H, ∑ g ∈ thick ι S t u.val, J D g (x*v t) (v t)) =
+    (∑ t ∈ T, ∑ u : H, ∑ g ∈ thick ι S t u.val, J D g (x * v t) (v t)) =
       S.card * (Fintype.card H : ℝ) * (∑ t ∈ T, v t) * average D H ι T v x := by
   have hsum (s : Γ) (hs' : s ∈ S) :
       (∑ t ∈ T, ∑ u : H, J D (ι+u.val+s-t) (x*v t) (v t)) =

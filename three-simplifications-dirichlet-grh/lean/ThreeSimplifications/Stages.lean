@@ -6,9 +6,9 @@ public import ThreeSimplifications.Fourier
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
 variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ] [DecidableEq Γ]
 
+open Classical in
 /-- Averages use the actual shares v(t) = a(t)/x. The raw contribution J
 is scaled by the cardinality of R, the labels outside the first half. -/
 structure Inputs (D : PrimeData Γ) (H : AddSubgroup Γ) (ι : Γ) (T S R : Finset Γ)
@@ -35,8 +35,9 @@ structure Inputs (D : PrimeData Γ) (H : AddSubgroup Γ) (ι : Γ) (T S R : Fins
 variable {D : PrimeData Γ} {H : AddSubgroup Γ} {ι : Γ} {T S R : Finset Γ}
 variable {m : ℕ} {v : Γ → ℝ} {w : Γ → H → ℕ → Γ → ℝ} {x b h θ p E : ℝ}
 
-theorem bounds {y : ℝ} (hx : 3 ≤ x) (hb : 0 < b) (hy : |x*y/b-x| ≤ 1) :
-    0 < y ∧ b ≤ y+b/x ∧ y ≤ b*(1+1/x) := by
+open Classical in
+theorem bounds {y : ℝ} (hx : 3 ≤ x) (hb : 0 < b) (hy : |x * y / b - x| ≤ 1) :
+    0 < y ∧ b ≤ y + b / x ∧ y ≤ b * (1 + 1 / x) := by
   have hx' : 0 < x := by linarith
   obtain ⟨hu,hl⟩ := abs_le.mp hy
   have hu' := (le_div_iff₀ hb).mp (show x-1 ≤ x*y/b by linarith)
@@ -49,14 +50,16 @@ theorem bounds {y : ℝ} (hx : 3 ≤ x) (hb : 0 < b) (hy : |x*y/b-x| ≤ 1) :
 variable (z : Inputs D H ι T S R m v w x b h θ p E)
 include z
 
-theorem Inputs.vpos {t : Γ} (ht : t ∈ T) : 0 < v t :=
-  (bounds z.hx z.hb (z.order t ht)).1
+open Classical in
+theorem Inputs.vpos {t : Γ} (ht : t ∈ T) : 0 < v t := by
+  exact (bounds z.hx z.hb (z.order t ht)).1
 
+open Classical in
 theorem stage {t : Γ} (ht : t ∈ T) (u : H) {j : ℕ} (hj : j ∈ range m) :
-    (∑ g ∈ thick ι S t u.val, J D g (x*v t) (v t)) ≤
-    (∑ g ∈ R, J D g (x*v t) (w t u j g)) +
-    (h+b/x)*(∑ g ∈ thick ι S t u.val, mass D x g) +
-    v t * (S.card * x * Real.log (1+1/x) + ((R.card:ℝ)-S.card) * Fintype.card Γ * x * θ) := by
+    (∑ g ∈ thick ι S t u.val, J D g (x * v t) (v t)) ≤
+    (∑ g ∈ R, J D g (x * v t) (w t u j g)) +
+    (h + b / x) * (∑ g ∈ thick ι S t u.val, mass D x g) +
+    v t * (S.card * x * Real.log (1 + 1 / x) + ((R.card:ℝ) - S.card) * Fintype.card Γ * x * θ) := by
   let L := thick ι S t u.val
   have hsub : L ⊆ R := z.inside t ht u
   have hcard : L.card = S.card := thick_card _ _ _ _

@@ -15,14 +15,14 @@ theorem sharp (s U H : ℝ) (hU : 0 ≤ U) (hH : 0 ≤ H) :
     have hh : H = 0 := by linarith
     subst U H
     refine ⟨fun i ↦ if i then 1 else 0,fun _ ↦ s,?_⟩
-    simp [loss,Fintype.sum_bool]
+    simp [loss]
   let p : Bool → ℝ := fun i ↦ if i then U/(U+H) else H/(U+H)
   let a : Bool → ℝ := fun i ↦ if i then s-H else s+U
   have h₁ : max (min H (s-(s-H))) 0 = H := by simp [max_eq_left hH]
   have h₂ : max (min H (s-(s+U))) 0 = 0 := max_eq_right ((min_le_right _ _).trans (by linarith))
   refine ⟨p,a,?_,?_,?_,?_,?_⟩
   · intro i; unfold p;split <;> positivity
-  · simp [p,Fintype.sum_bool,← add_div, he]
+  · simp [p,← add_div, he]
   · intro i;unfold a;split <;> linarith
   · simp only [Fintype.sum_bool,p,a,ite_true,Bool.false_eq_true,ite_false]
     field_simp;ring

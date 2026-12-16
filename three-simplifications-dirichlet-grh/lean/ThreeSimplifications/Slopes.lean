@@ -15,14 +15,14 @@ def below (p a : I → ℝ) (s t : ℝ) := ∑ i, if a i < s-t then p i else 0
 def loss (U H : ℝ) := U*H/(U+H)
 
 theorem slice_integrable (p a s : ℝ) (hH : 0 ≤ H) :
-    IntervalIntegrable (fun t ↦ if a < s-t then p else 0) volume 0 H := by
+    IntervalIntegrable (fun t ↦ if a < s - t then p else 0) volume 0 H := by
   have he : (fun t ↦ if a < s-t then p else 0) = (Set.Iio (s-a)).indicator (fun _ ↦ p) := by
     ext t; simp [Set.indicator,lt_sub_comm]
   rw [he,intervalIntegrable_iff_integrableOn_Ioc_of_le hH]
   exact ((intervalIntegrable_iff_integrableOn_Ioc_of_le hH).mp intervalIntegrable_const).indicator measurableSet_Iio
 
 theorem slice_integral (p a s : ℝ) (hH : 0 ≤ H) :
-    (∫ t in (0:ℝ)..H, if a < s-t then p else 0) = p * max (min H (s-a)) 0 := by
+    (∫ t in (0:ℝ)..H, if a < s - t then p else 0) = p * max (min H (s - a)) 0 := by
   have he : (fun t ↦ if a < s-t then p else 0) = (Set.Iio (s-a)).indicator (fun _ ↦ p) := by
     ext t; simp [Set.indicator,lt_sub_comm]
   rw [he,intervalIntegral.integral_of_le hH,integral_Ioc_eq_integral_Ioo,
@@ -38,14 +38,14 @@ theorem below_int (p a : I → ℝ) (s : ℝ) (hH : 0 ≤ H) :
   rw [he];exact hi
 
 theorem below_eq (p a : I → ℝ) (s : ℝ) (hH : 0 ≤ H) :
-    (∫ t in (0:ℝ)..H, below p a s t) = ∑ i, p i * max (min H (s-a i)) 0 := by
+    (∫ t in (0:ℝ)..H, below p a s t) = ∑ i, p i * max (min H (s - a i)) 0 := by
   unfold below
   rw [intervalIntegral.integral_finsetSum (f := fun i t ↦ if a i < s-t then p i else 0)
     (fun i _ ↦ slice_integrable (p i) (a i) s hH)]
   exact sum_congr rfl fun i _ ↦ slice_integral _ _ _ hH
 
 theorem shortfall (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i) (ht : ∑ i, p i = 1)
-    (hU : 0 ≤ U) (hH : 0 ≤ H) (ha : ∀ i, a i ≤ s+U) (hs : s ≤ ∑ i, p i*a i) :
+    (hU : 0 ≤ U) (hH : 0 ≤ H) (ha : ∀ i, a i ≤ s + U) (hs : s ≤ ∑ i, p i * a i) :
     (∫ t in (0:ℝ)..H, below p a s t) ≤ loss U H := by
   rw [below_eq _ _ _ hH,loss]
   by_cases h : H = 0
@@ -69,10 +69,10 @@ theorem shortfall (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i) (ht : ∑ i, p i = 1
 
 theorem integrated_rank (p a : I → ℝ) (q l : J → ℝ) (hp : ∀ i, 0 ≤ p i)
     (ht : ∑ i, p i = 1) (hq : ∀ j, 0 ≤ q j) (hq' : ∑ j, q j = 1)
-    (hU : 0 ≤ U) (hH : 0 ≤ H) (ha : ∀ i, a i ≤ s+U) (hs : s ≤ ∑ i, p i*a i)
-    (hl : ∀ j, s-H ≤ l j) (hd : d < 1)
-    (hr : ∀ t ∈ Set.Icc 0 H, (1-d)*below q l s t ≤ η+4*Real.sqrt e+4*below p a s t) :
-    s - (∑ j, q j*l j) ≤ ((η+4*Real.sqrt e)*H+4*loss U H)/(1-d) := by
+    (hU : 0 ≤ U) (hH : 0 ≤ H) (ha : ∀ i, a i ≤ s + U) (hs : s ≤ ∑ i, p i * a i)
+    (hl : ∀ j, s - H ≤ l j) (hd : d < 1)
+    (hr : ∀ t ∈ Set.Icc 0 H, (1 - d) * below q l s t ≤ η + 4 * Real.sqrt e + 4 * below p a s t) :
+    s - (∑ j, q j * l j) ≤ ((η + 4 * Real.sqrt e) * H + 4 * loss U H) / (1 - d) := by
   have hu := shortfall p a hp ht hU hH ha hs
   have hv : s - (∑ j, q j*l j) ≤ ∫ t in (0:ℝ)..H, below q l s t := by
     rw [below_eq _ _ _ hH]

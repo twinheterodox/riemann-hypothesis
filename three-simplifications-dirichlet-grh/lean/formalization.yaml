@@ -1,9 +1,10 @@
 version: v0.4
 project:
   name: Three simplifications in the Alpöge–Claude argument for Dirichlet GRH
-  description: A sharp integrated rank estimate, a common-scale bound for weighted character
-    sums and a conditional zero-free deduction for Dirichlet L-functions from finite hosts
-    and oscillation inputs.
+  description: Lean proves the sharp integrated rank estimate, the weighted character comparison at
+    one scale, both power-interval criteria and the conditional zero-free conclusion for the primitive
+    powers of a Dirichlet character. The theta lifts and the arithmetic estimates that furnish the
+    intervals remain inputs.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -39,7 +40,8 @@ sources:
   id: https://doi.org/10.1007/BF01949062
   type: paper
   relationship: background
-  note: External oscillation input, expressed as SignChange on the perturbed function and transform.
+  note: The paper invokes the meromorphic case of Theorem 1, equation (2.2) and Corollary 1. The Lean
+    project proves the one-sided consequence needed here using logarithmic moments and Taylor coefficients.
 - title: The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge]
   authors:
   - M. Jaswal
@@ -74,13 +76,14 @@ sources:
   id: https://www.numdam.org/item/JMPA_1852_1_17__366_0/
   type: paper
   relationship: background
-  note: Chebyshev bound assumed as an estimate for the finite weighted prime count.
+  note: Background for the Chebyshev bound. The proof of psi_upper uses the corresponding theorem
+    in Mathlib.
 status:
-  scope: Eleven targets. Proposition 2.1 with sharpness, Theorem 3.1 for finite prime sums,
-    Section 4 and the interval estimate under uniform host bounds, and the pointwise criterion
-    and zero-free deduction under explicit analytic hypotheses. All Solution declarations are
-    proved. The construction of the inputs and unconditional Dirichlet GRH are outside the
-    scope.
+  scope: The 42 comparison statements cover Theorem 1.1 for the primitive representatives of the powers,
+    Proposition 2.1 and sharpness, Theorem 3.1, the retained and discarded estimates, Corollary 4.1,
+    the centered Mellin identity and pole data, Proposition 5.1 and its integral variant. For Theorem
+    1.1 the arithmetic hypotheses are explicit in CyclicHost. The construction of the hosts and an
+    unconditional proof of Dirichlet GRH are outside the scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -93,78 +96,208 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction, developed the three simplifications and prepared the
-      paper and checks. An independent Codex session checked the arguments against the sources,
-      read Sections 1 through 3 and supplied another exact character calculation. See https://hexagonmath.org/2611.00828v1#provenance
+    tool_setup: Under human direction, developed the three simplifications and prepared the paper
+      and checks. An independent Codex session checked the arguments against the sources, read Sections
+      1 through 3 and supplied another exact character calculation. See https://hexagonmath.org/2611.00828v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Developed and revised the Lean proofs in OpenAI Codex using Lean, Mathlib and Comparator.
+      The analytic proof uses a separate argument with blocks of logarithmic moments.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
 fidelity:
-  divergences: Finite rank distributions replace lattice objects. Local prime data consist
-    of finite cutoffs, nonempty local sets and centering constants. HostAt assumes the fixed-family
-    identification, the unweighted Fourier estimate, the Chebyshev bound, a fixed-family growth
-    estimate and the other arithmetic inputs. The sharper discarded bound assumes extension
-    counts. For Proposition 5.1 and Theorem 1.1 we assume the Kaczorowski–Pintz sign-change
-    implication for a specified transform. PoleData also assumes the singularity input for
-    zeros. Mellin identities, the integral variant and theta lifts are external.
+  divergences: Finite probability distributions encode the rank fractions. Proposition 2.1 assumes
+    a nonnegative frame error e. For every real e, Lean uses Real.sqrt e, equal to Real.sqrt (max
+    e 0), so negative inputs contribute zero to this term. The finite character comparison allows
+    arbitrary nonempty local sets and fixed centering constants. CyclicHost specializes the retained
+    factors by their inertia cosets, primitive values and prescribed centers, and states the arithmetic
+    restrictions, bounds on weights, mean, fractions and auxiliary characters. The bound after absorption
+    uses C + 3, which implies the C + 4 bound for sufficiently large x. The proof of the one-sided
+    oscillation implication uses a power-series argument. The integral criterion averages backwards
+    over [x/2,x] after extension by zero below one. Transform regularity means existence of a holomorphic
+    representative at removable points. The paper fixes a primitive generator. The proof permits any
+    generator and works with the primitive representatives of all its powers.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: Self-assessment against Hexagon 2611.00828v1. The Challenge states the selected results with
+    Mathlib imports alone. The Solution contains the proofs. The main implication uses the actual
+    Dirichlet L-functions, with the Mellin, pole and oscillation steps proved in the project.
 alignment:
   namespace: ThreeSimplifications
   statements:
-  - source: Proposition 2.1, shortfall
+  - source: Proposition 2.1, integrated input shortfall
     lean: ThreeSimplifications.shortfall
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Proposition 2.1, integrated rank inequality
+  - source: Proposition 2.1, rank loss with the square root of max(e,0)
     lean: ThreeSimplifications.integrated_rank
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Proposition 2.1, sharpness
+  - source: Proposition 2.1, attaining distribution
     lean: ThreeSimplifications.sharp
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Theorem 3.1
+  - source: Section 2, comparison with the earlier logarithmic allowance
+    lean: ThreeSimplifications.loss_allowance
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 3, character orthogonality at each prime power
+    lean: ThreeSimplifications.local_kernel
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 3, mean on an inertia coset
+    lean: ThreeSimplifications.coset_mean
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Sections 3 and 4, identification of a primitive twist
+    lean: ThreeSimplifications.host_prime_sum
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Theorem 3.1, inequality at a common scale
     lean: ThreeSimplifications.common_scale
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Section 4, reweighting error
-    lean: ThreeSimplifications.share_error
+  - source: Section 4, extensions of one quotient character
+    lean: ThreeSimplifications.extension_count
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Section 4, retained family
-    lean: ThreeSimplifications.retained
+  - source: Section 4, exact discarded counts
+    lean: ThreeSimplifications.discarded_counts
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Section 4, discarded coefficient bound
-    lean: ThreeSimplifications.discarded
+  - source: Section 4, transform of the ideal mass
+    lean: ThreeSimplifications.ideal_transform
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Proposition 5.1 under SignChange
-    lean: ThreeSimplifications.upper_window
+  - source: Section 4, maximum unweighted proportion
+    lean: ThreeSimplifications.ideal_upper
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Theorem 1.1 from windows and PoleData
-    lean: ThreeSimplifications.zero_free
+  - source: Section 4, Fourier discrepancy
+    lean: ThreeSimplifications.fourier_error
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Corollary 4.1 under the uniform host bounds
-    lean: ThreeSimplifications.intervals
+  - source: Section 4, total discrepancy after grouping
+    lean: ThreeSimplifications.assigned_error
     module: ThreeSimplificationsSolution
     status: proved
-  - source: Theorem 1.1 from hosts and PoleData
-    lean: ThreeSimplifications.from_hosts
+  - source: Section 4, retained inequality with the actual discrepancy
+    lean: ThreeSimplifications.retained_cosets
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, Fourier coefficients of the weighted tops
+    lean: ThreeSimplifications.assigned_transform
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, discarded contribution with the actual discrepancy
+    lean: ThreeSimplifications.discarded_exact
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, limiting coefficient and strict upper bound
+    lean: ThreeSimplifications.limiting_coefficient
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, finite Chebyshev bound
+    lean: ThreeSimplifications.psi_upper
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, smoothed von Mangoldt bound
+    lean: ThreeSimplifications.smoothed_upper
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, bound for a centered character sum
+    lean: ThreeSimplifications.character_log_bound
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, normalized arithmetic size estimate
+    lean: ThreeSimplifications.arithmetic_size
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, threshold at thin labels
+    lean: ThreeSimplifications.thin_threshold
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, bound retaining the discarded sum
+    lean: ThreeSimplifications.before_absorption
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, residue formula with multiplicities
+    lean: ThreeSimplifications.family_residue
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, positivity at real zeros
+    lean: ThreeSimplifications.family_residue_real
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, zeros and poles away from zero and one
+    lean: ThreeSimplifications.family_zero_order
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, cancellation at one
+    lean: ThreeSimplifications.centered_regular_one
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, meromorphic continuation
+    lean: ThreeSimplifications.centered_meromorphic
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, centered Mellin transform of the real family sum
+    lean: ThreeSimplifications.real_mellin
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, the retained sum equals the fixed real family sum
+    lean: ThreeSimplifications.realized_real_sum
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, auxiliary Taylor series lemma for the alternative proof
+    lean: ThreeSimplifications.gap_excludes_pole
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, one-sided implication of the cited oscillation theorem
+    lean: ThreeSimplifications.oscillation
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Proposition 5.1, pointwise criterion
+    lean: ThreeSimplifications.transform_window
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, pointwise application to a family
+    lean: ThreeSimplifications.family_window
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 5, integral criterion
+    lean: ThreeSimplifications.integral_window
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, number of powers
+    lean: ThreeSimplifications.power_count
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, primitive representatives
+    lean: ThreeSimplifications.power_primitive
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Section 4, distinctness of the primitive representatives
+    lean: ThreeSimplifications.power_distinct
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Sections 4 and 5, conjugate pairing
+    lean: ThreeSimplifications.power_paired
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Theorem 1.1, conditional zero-free conclusion on the open half-strip
+    lean: ThreeSimplifications.cyclic_criterion
+    module: ThreeSimplificationsSolution
+    status: proved
+  - source: Corollary 4.1, uniform bound for the cyclic family
+    lean: ThreeSimplifications.cyclic_bound
     module: ThreeSimplificationsSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
 - id: https://github.com/leanprover-community/riemann-hypothesis/tree/2f097b744a6460c73f3e4cc550baa83698409876
   relationship: mathematical background
-  note: Alpöge–Claude source for the arithmetic setting used in the paper. The present proofs
-    were developed separately in Mathlib. No Lean declarations from the release are imported.
+  note: Alpöge–Claude source for the arithmetic setting used in the paper. The present proofs were
+    developed separately in Mathlib. No Lean declarations from the release are imported.

@@ -6,20 +6,20 @@ public import ThreeSimplifications.Shares
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
-variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ]
+variable {Γ : Type*} [AddCommGroup Γ] [Finite Γ]
 variable {D : PrimeData Γ} {T : Finset Γ} {v : Γ → ℝ} {x b : ℝ}
 
+open Classical in
 /-- Split the discarded set at the three trivial restrictions. The multiplicities
 of extensions and the unweighted coefficient estimate are hypotheses. -/
 theorem discarded (ht : T.Nonempty) (hx : 3 ≤ x) (hb : 0 < b)
-    (ho : ∀ t ∈ T, |x*v t/b-x| ≤ 1)
+    (ho : ∀ t ∈ T, |x * v t / b - x| ≤ 1)
     (Z U : Finset (AddChar Γ ℂ)) (o c η M : ℝ) (hc : 0 ≤ c)
-    (hs : U ⊆ Z) (hn : U.card = 3) (hn' : ((Z \ U).card : ℝ) = 3*(o-1))
+    (hs : U ⊆ Z) (hn : U.card = 3) (hn' : ((Z \ U).card : ℝ) = 3 * (o - 1))
     (he : ∀ χ ∈ Z \ U, ‖uniformShare T χ - (c : ℂ)‖ ≤ η)
     (hm : ∀ χ ∈ Z, ‖G D χ x‖ ≤ M) :
     (∑ χ ∈ Z, ‖share T v χ‖ * ‖G D χ x‖) ≤
-      (3+3*(o-1)*min 1 (c+(η+1/(x-1))))*M := by
+      (3 + 3 * (o - 1) * min 1 (c + (η + 1 / (x - 1)))) * M := by
   have h1 (χ : AddChar Γ ℂ) := share_le_one ht (fun i h ↦ (bounds hx hb (ho i h)).1) χ
   have h2 (χ : AddChar Γ ℂ) (h : χ ∈ Z \ U) :
       ‖share T v χ‖ ≤ min 1 (c+(η+1/(x-1))) := by

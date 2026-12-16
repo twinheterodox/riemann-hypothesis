@@ -2,23 +2,23 @@ module
 
 public import ThreeSimplifications.Retained
 public import ThreeSimplifications.Chain
+public import ThreeSimplifications.Data
 
 @[expose] public section
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
 
 theorem cost_bound {x L U X Y b V N m δ E o p h ψ F S θ η W : ℝ}
     (hx : 3 ≤ x) (hL : 1 ≤ L) (hU : 1 ≤ U) (hX : U ≤ X) (hY : X ≤ Y)
-    (hb : 0 < b) (hv : 2*b ≤ 3*V) (hN : 0 < N) (hm : 0 < m) (hd : 0 < δ)
-    (_he : 0 ≤ E) (ha : E/(N*m*b) ≤ 10*Y) (hδ : 1/δ ≤ U)
+    (hb : 0 < b) (hv : 2 * b ≤ 3 * V) (hN : 0 < N) (hm : 0 < m) (hd : 0 < δ)
+    (_he : 0 ≤ E) (ha : E / (N * m * b) ≤ 10 * Y) (hδ : 1 / δ ≤ U)
     (ho : 0 ≤ o) (ho' : o ≤ L) (hp : 0 ≤ p) (hp' : p ≤ 1)
-    (hh : 0 ≤ h) (hh' : x*h ≤ b*(L*X)) (hψ : ψ ≤ L*x)
-    (ht : 4*(F-S)*x*θ ≤ 2) (hη : η ≤ L*U/x)
-    (hw : 0 ≤ W) (hw' : W ≤ L*x*Real.sqrt x) (hs : U*Real.sqrt x = X) :
-    2*E/(N*m*V*δ) + 4*o*p*(h+b/x)*ψ/V + x*Real.log (1+1/x) + 4*(F-S)*x*θ/δ +
-      (η+1/(x-1))*W ≤ (33+6*L^2*(L+1)+(L+2)*L)*(Y*U) := by
+    (hh : 0 ≤ h) (hh' : x * h ≤ b * (L * X)) (hψ : ψ ≤ L * x)
+    (ht : 4 * (F - S) * x * θ ≤ 2) (hη : η ≤ L * U / x)
+    (hw : 0 ≤ W) (hw' : W ≤ L * x * Real.sqrt x) (hs : U * Real.sqrt x = X) :
+    2 * E / (N * m * V * δ) + 4 * o * p * (h + b / x) * ψ / V + x * Real.log (1 + 1 / x) + 4 * (F - S) * x * θ / δ +
+      (η + 1 / (x - 1)) * W ≤ (33 + 6 * L ^ 2 * (L + 1) + (L + 2) * L) * (Y * U) := by
   have hx' : 0 < x := by linarith
   have hV : 0 < V := by linarith
   have hl : 0 < L := by linarith

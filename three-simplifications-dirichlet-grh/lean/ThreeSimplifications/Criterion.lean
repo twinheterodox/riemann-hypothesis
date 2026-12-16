@@ -6,7 +6,6 @@ public import ThreeSimplifications.Window
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
 
 /-- Power-window criterion in terms of a finite real principal part, the
 regularity of the remainder and the external oscillation input. -/

@@ -6,14 +6,13 @@ public import ThreeSimplifications.Average
 noncomputable section
 namespace ThreeSimplifications
 open Finset
-open scoped Classical
-variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ]
+variable {Γ : Type*} [AddCommGroup Γ] [Finite Γ]
 variable {T : Finset Γ} {v : Γ → ℝ} {x b : ℝ}
 
-omit [AddCommGroup Γ] [Fintype Γ] in
+omit [AddCommGroup Γ] [Finite Γ] in
 theorem deviations (ht : T.Nonempty) (hx : 3 ≤ x) (hb : 0 < b)
     (ho : ∀ t ∈ T, |x * v t / b - x| ≤ 1) :
-    (∑ t ∈ T, |v t - (∑ i ∈ T, v i) / T.card|) * (x-1) ≤ ∑ t ∈ T, v t := by
+    (∑ t ∈ T, |v t - (∑ i ∈ T, v i) / T.card|) * (x - 1) ≤ ∑ t ∈ T, v t := by
   let V := (∑ i ∈ T, v i) / T.card
   let r := b/x
   have hN : (0:ℝ) < T.card := by exact_mod_cast card_pos.mpr ht
@@ -54,7 +53,7 @@ def uniformShare (T : Finset Γ) (χ : AddChar Γ ℂ) : ℂ := (∑ t ∈ T, χ
 
 theorem share_error (ht : T.Nonempty) (hx : 3 ≤ x) (hb : 0 < b)
     (ho : ∀ t ∈ T, |x * v t / b - x| ≤ 1) (χ : AddChar Γ ℂ) :
-    ‖share T v χ - uniformShare T χ‖ ≤ 1/(x-1) := by
+    ‖share T v χ - uniformShare T χ‖ ≤ 1 / (x - 1) := by
   let W := ∑ t ∈ T, v t
   let V := W / T.card
   have hN : (T.card : ℂ) ≠ 0 := by exact_mod_cast (card_pos.mpr ht).ne'

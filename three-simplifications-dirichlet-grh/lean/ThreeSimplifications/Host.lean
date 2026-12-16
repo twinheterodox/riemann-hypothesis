@@ -7,11 +7,11 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 noncomputable section
 namespace ThreeSimplifications
 open Finset Filter
-open scoped Classical
 
+open Classical in
 theorem at_host {g : ℝ → ℝ} {C ε L x : ℝ} (hc : 0 ≤ C) (he : 0 < ε)
     (hl : 1 ≤ L) (hz : HostAt g C ε L x) :
-    g x ≤ (33+6*L^2*(L+1)+(L+2)*L+L)*x^(1/2+(C+21/8)*ε) := by
+    g x ≤ (33 + 6 * L ^ 2 * (L + 1) + (L + 2) * L + L) * x ^ (1 / 2 + (C + 21 / 8) * ε) := by
   obtain ⟨Γ,grp,fin,dec,D,H,ι,T,S,R,m,v,w,b,h,θ,p,E,η,A,B,κ,z,
     ha,hi,hb,hu,ht,hg,hE,har,hδ,hp,hp',ho,hθ,hthin,hh,hψ,hη,hw,hz',hm⟩ := hz
   let X := x^(1/2+ε)

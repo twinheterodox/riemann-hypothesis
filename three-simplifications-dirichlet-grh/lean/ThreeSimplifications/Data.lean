@@ -1,6 +1,7 @@
 module
 
 public import ThreeSimplifications.Shares
+public import ThreeSimplifications.Modulation
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import Mathlib.Analysis.Meromorphic.Order
@@ -11,17 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 noncomputable section
 namespace ThreeSimplifications
 open Filter Topology Finset
-open scoped Classical
 
-def poleTerm (a c z : ℂ) := c/(z-a)
-
-def pair (β u r : ℝ) (z : ℂ) :=
-  poleTerm ⟨β,u⟩ (r/2) z + poleTerm ⟨β,-u⟩ (r/2) z
-
-/-- F is the remainder after subtracting the real principal parts. -/
-def shifted (F : ℂ → ℂ) (P : Finset ℝ) (r : ℝ → ℝ) (θ K u : ℝ) (z : ℂ) :=
-  F z + (∑ β ∈ P, pair β u (r β) z) - poleTerm θ (↑(|K|+1)) z
-
+open Classical in
 /-- A finite host at one point of an arithmetic interval. The same g and L
 work across the interval, but the host is allowed to vary. The constant L
 dominates the fixed order, discarded count, Chebyshev bound, coefficient
@@ -45,6 +37,7 @@ def HostAt (g : ℝ → ℝ) (C ε L x : ℝ) : Prop :=
     (∑ χ ∈ B, ‖G D χ x‖) ≤ L*x*Real.sqrt x ∧
     (Z.card : ℝ) ≤ L ∧ ∀ χ ∈ Z, ‖G D χ x‖ ≤ x^(1/2+ε)
 
+open Classical in
 /-- Only the existence of the hosts in each window is assumed here. -/
 def Arithmetic (g : ℝ → ℝ) (C ε : ℝ) :=
   ∃ L : ℝ, 1 ≤ L ∧ ∀ N : ℝ, ∃ Y : ℝ, N ≤ Y ∧

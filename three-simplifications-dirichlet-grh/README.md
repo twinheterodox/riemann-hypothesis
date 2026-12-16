@@ -12,6 +12,6 @@ How can an upper bound for a prime sum, available only on selected intervals, ru
 
 ## Lean formalization
 
-[Verified proof at the pinned commit](https://github.com/twinheterodox/riemann-hypothesis/blob/d1bb901ca6a6ebc2de19d37a22272611d741cbc7/three-simplifications-dirichlet-grh/lean/README.md) · [Exact statements](lean/ThreeSimplificationsChallenge.lean) · [Scope and build instructions](lean/README.md)
+[Verified proof at the pinned commit](https://github.com/twinheterodox/riemann-hypothesis/blob/68c8e41a718dcf5db89b2a91d5c6b49446685897/three-simplifications-dirichlet-grh/lean/README.md) · [Exact statements](lean/ThreeSimplificationsChallenge.lean) · [Scope and build instructions](lean/README.md)
 
-The formalization checks the sharp slope estimate, the common-scale comparison, the character errors and the conditional zero-free conclusion. The final theorem assumes the arithmetic data for a fixed family, pole information and the sign-change implication of Kaczorowski and Pintz.
+The proof covers the sharp slope bound, the common-scale comparison and the estimates for retained and discarded characters. Lean derives the Mellin transform and its pole data, proves the required oscillation step using logarithmic moments, and establishes both the pointwise and integral criteria. Theorem 1.1 still assumes the arithmetic estimates that produce the intervals. The construction of the theta lifts lies outside the paper's conditional result.

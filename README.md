@@ -12,7 +12,7 @@ A single set of interpolation points realizes the prescribed coset proportions e
 
 This paper compares character sums at a common scale, removes a logarithmic loss from the lattice estimate, and uses an oscillation theorem to deduce a zero-free conclusion from bounds on selected intervals. It assumes the arithmetic inputs that produce those intervals.
 
-[Read the 10-page paper](three-simplifications-dirichlet-grh/output/pdf/three-simplifications-dirichlet-grh.pdf) · [Hexagon 2611.00828v1](https://hexagonmath.org/2611.00828v1) · [LaTeX source](three-simplifications-dirichlet-grh/paper/three-simplifications-dirichlet-grh.tex) · [Build instructions and finite checks](three-simplifications-dirichlet-grh/README.txt) · [Review scope](three-simplifications-dirichlet-grh/review/reading.txt) · [Lean proof](https://github.com/twinheterodox/riemann-hypothesis/blob/d1bb901ca6a6ebc2de19d37a22272611d741cbc7/three-simplifications-dirichlet-grh/lean/README.md)
+[Read the 10-page paper](three-simplifications-dirichlet-grh/output/pdf/three-simplifications-dirichlet-grh.pdf) · [Hexagon 2611.00828v1](https://hexagonmath.org/2611.00828v1) · [LaTeX source](three-simplifications-dirichlet-grh/paper/three-simplifications-dirichlet-grh.tex) · [Build instructions and finite checks](three-simplifications-dirichlet-grh/README.txt) · [Review scope](three-simplifications-dirichlet-grh/review/reading.txt) · [Lean proof](https://github.com/twinheterodox/riemann-hypothesis/blob/68c8e41a718dcf5db89b2a91d5c6b49446685897/three-simplifications-dirichlet-grh/lean/README.md)
 
 ## License
 

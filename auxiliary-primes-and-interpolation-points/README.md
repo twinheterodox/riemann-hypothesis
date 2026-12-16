@@ -10,6 +10,6 @@ The companion paper covers the subsequent passage from theta-lift estimates to a
 
 ## Lean formalization
 
-[Verified proof at the pinned commit](https://github.com/twinheterodox/riemann-hypothesis/blob/a13bb7e600b10cb1848909ba52113dcfd4c0bcfb/auxiliary-primes-and-interpolation-points/lean/README.md) · [Exact statements](lean/AuxiliaryPrimesChallenge.lean) · [Scope and build instructions](lean/README.md)
+[Verified proof at the pinned commit](https://github.com/twinheterodox/riemann-hypothesis/blob/c21cf616468fcaf8f35ce1af4773900d781a4842/auxiliary-primes-and-interpolation-points/lean/README.md) · [Exact statements](lean/AuxiliaryPrimesChallenge.lean) · [Scope and build instructions](lean/README.md)
 
-Lean verifies the finite sampling criterion, the moment inequality for arbitrary complex coefficients, the uniform bound under numerical hypotheses and the two-stage choice with explicit exclusion budgets. The asymptotic estimates for the sampling and the analytic inputs for the primes remain external.
+Lean proves the existence of one set of interpolation points with the specified counts and spacing on every long orbit. The uniform exceptional-set estimate then gives both prime choices, with the second progression and its character tests allowed to depend on the first prime. The proofs of the analytic inputs are pinned in the Lean guide.
